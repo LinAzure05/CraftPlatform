@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传统手工艺品交易平台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-paint-brush"></i> 手工艺品平台
+        </div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}"><i class="fas fa-home"></i> 首页</a></li>
+            <li th:if="${session.user == null}">
+                <a th:href="@{/login}"><i class="fas fa-sign-in-alt"></i> 登录</a>
+            </li>
+            <li th:if="${session.user == null}">
+                <a th:href="@{/register}"><i class="fas fa-user-plus"></i> 注册</a>
+            </li>
+            <li th:if="${session.user != null}">
+                <a th:href="@{/dashboard}"><i class="fas fa-tachometer-alt"></i> 个人中心</a>
+            </li>
+            <li th:if="${session.user != null}">
+                <a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> 退出</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <div style="text-align: center; padding: 100px 0;">
+        <h1 style="font-size: 48px; color: #FF8C42; margin-bottom: 20px;">
+            <i class="fas fa-paint-brush"></i> 传统手工艺品交易平台
+        </h1>
+        <p style="font-size: 20px; color: #666; margin-bottom: 40px;">
+            发现匠心独具的手工艺品，让传统工艺焕发新生
+        </p>
+
+        <div th:if="${session.user == null}" style="margin-top: 50px;">
+            <a th:href="@{/login}" class="btn btn-primary" style="width: auto; padding: 15px 50px; margin-right: 20px;">
+                <i class="fas fa-sign-in-alt"></i> 立即登录
+            </a>
+            <a th:href="@{/register}" class="btn btn-primary" style="width: auto; padding: 15px 50px; background: #FFB26B;">
+                <i class="fas fa-user-plus"></i> 免费注册
+            </a>
+        </div>
+
+        <div th:if="${session.user != null}" style="margin-top: 50px;">
+            <div class="user-card" style="margin: 0 auto;">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 th:text="${session.user.username}"></h3>
+                <p th:text="${session.user.role == 'consumer' ? '消费者' : (session.user.role == 'merchant' ? '商家' : '管理员')}"></p>
+                <a th:href="@{/dashboard}" class="btn btn-primary" style="width: auto; padding: 10px 30px;">
+                    <i class="fas fa-tachometer-alt"></i> 进入个人中心
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

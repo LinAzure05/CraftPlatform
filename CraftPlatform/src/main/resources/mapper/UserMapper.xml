@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.craft.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.craft.entity.User">
+        <id column="user_id" property="userId"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="phone" property="phone"/>
+        <result column="email" property="email"/>
+        <result column="role" property="role"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        user_id, username, password, phone, email, role, status, create_time, update_time
+    </sql>
+
+    <select id="findByUsername" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM user
+        WHERE username = #{username}
+    </select>
+
+    <select id="findByUsernameAndPassword" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM user
+        WHERE username = #{username} AND password = #{password} AND status = 1
+    </select>
+
+    <insert id="insert" parameterType="com.craft.entity.User" useGeneratedKeys="true" keyProperty="userId">
+        INSERT INTO user (username, password, phone, email, role, status)
+        VALUES (#{username}, #{password}, #{phone}, #{email}, #{role}, 1)
+    </insert>
+
+    <select id="checkUsernameExists" resultType="int">
+        SELECT COUNT(*) FROM user WHERE username = #{username}
+    </select>
+
+    <select id="checkPhoneExists" resultType="int">
+        SELECT COUNT(*) FROM user WHERE phone = #{phone}
+    </select>
+
+</mapper>

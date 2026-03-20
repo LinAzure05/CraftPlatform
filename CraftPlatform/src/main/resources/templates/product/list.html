@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品浏览 - 传统手工艺品交易平台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 140, 66, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 140, 66, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 22px;
+            color: #FF8C42;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-price::before {
+            content: '¥';
+            font-size: 16px;
+            margin-right: 2px;
+        }
+
+        .product-stock {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-merchant {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-view {
+            flex: 1;
+            padding: 10px;
+            background: #FF8C42;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-view:hover {
+            background: #E67A2E;
+        }
+
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .filter-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .filter-select, .filter-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #FFD1B3;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .filter-select:focus, .filter-input:focus {
+            outline: none;
+            border-color: #FF8C42;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-filter {
+            padding: 10px 20px;
+            background: #FF8C42;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-reset {
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .no-products {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        .no-products i {
+            font-size: 60px;
+            color: #FFD1B3;
+            margin-bottom: 20px;
+        }
+
+        .price-range {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .price-range input {
+            width: 100px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-paint-brush"></i> 手工艺品平台
+        </div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}"><i class="fas fa-home"></i> 首页</a></li>
+            <li><a th:href="@{/consumer/home}"><i class="fas fa-user"></i> 个人中心</a></li>
+            <li><a th:href="@{/product/list}"><i class="fas fa-shopping-bag"></i> 商品浏览</a></li>
+            <li><a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> 退出</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- 筛选区域 -->
+    <div class="filter-section">
+        <h3 style="margin-bottom: 15px; color: #E67A2E;">
+            <i class="fas fa-filter"></i> 商品筛选
+        </h3>
+
+        <form class="filter-form" th:action="@{/product/list}" method="get">
+            <div class="filter-group">
+                <label class="filter-label">商品分类</label>
+                <select name="category" class="filter-select">
+                    <option value="">所有分类</option>
+                    <option th:each="cat : ${categories}"
+                            th:value="${cat}"
+                            th:text="${cat}"
+                            th:selected="${category == cat}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">关键词</label>
+                <input type="text" name="keyword" class="filter-input"
+                       th:value="${keyword}" placeholder="输入商品名称或描述">
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">价格区间</label>
+                <div class="price-range">
+                    <input type="number" name="minPrice" class="filter-input"
+                           th:value="${minPrice}" placeholder="最低价" step="0.01" min="0">
+                    <span>-</span>
+                    <input type="number" name="maxPrice" class="filter-input"
+                           th:value="${maxPrice}" placeholder="最高价" step="0.01" min="0">
+                </div>
+            </div>
+
+            <div class="filter-buttons">
+                <button type="submit" class="btn-filter">
+                    <i class="fas fa-search"></i> 筛选
+                </button>
+                <a th:href="@{/product/list}" class="btn-reset">
+                    <i class="fas fa-redo"></i> 重置
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- 商品列表 -->
+    <div th:if="${products.size() > 0}">
+        <div style="margin-bottom: 20px;">
+            <span style="color: #666;">共找到 <strong th:text="${products.size()}"></strong> 件商品</span>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card" th:each="product : ${products}">
+                <div class="product-image">
+                    <img th:src="@{${product.imageUrl != null ? product.imageUrl : '/images/default-product.jpg'}}"
+                         th:alt="${product.productName}"
+                         onerror="this.src='/images/default-product.jpg'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name" th:text="${product.productName}"></h3>
+                    <div class="product-price" th:text="${#numbers.formatDecimal(product.price, 1, 2)}"></div>
+                    <div class="product-stock">
+                        库存：<span th:text="${product.stock}"></span>件
+                    </div>
+                    <div class="product-description" th:text="${product.description}"></div>
+                    <div class="product-merchant">
+                        <i class="fas fa-store"></i>
+                        <span th:text="${product.merchantName != null ? product.merchantName : '平台自营'}"></span>
+                    </div>
+                    <div class="product-actions">
+                        <a th:href="@{/product/detail/{id}(id=${product.productId})}" class="btn-view">
+                            <i class="fas fa-eye"></i> 查看详情
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${products.size() == 0}" class="no-products">
+        <i class="fas fa-box-open"></i>
+        <h3>暂无商品</h3>
+        <p>没有找到符合条件的商品，请尝试其他筛选条件</p>
+    </div>
+</div>
+</body>
+</html>

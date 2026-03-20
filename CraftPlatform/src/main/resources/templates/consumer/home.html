@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>消费者中心 - 传统手工艺品交易平台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-paint-brush"></i> 手工艺品平台
+        </div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}"><i class="fas fa-home"></i> 首页</a></li>
+            <li><a th:href="@{/consumer/home}"><i class="fas fa-user"></i> 个人中心</a></li>
+            <li><a th:href="@{/product/list}"><i class="fas fa-shopping-bag"></i> 商品浏览</a></li>
+            <li><a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> 退出</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="user-card">
+        <div class="user-avatar">
+            <i class="fas fa-user-circle"></i>
+        </div>
+        <h2>欢迎回来，<span th:text="${session.user.username}"></span>！</h2>
+        <p style="color: #FF8C42; margin-bottom: 20px;">
+            <i class="fas fa-user-tag"></i> 消费者
+        </p>
+
+        <div class="user-info">
+            <p><strong><i class="fas fa-user"></i> 用户名：</strong> <span th:text="${session.user.username}"></span></p>
+            <p><strong><i class="fas fa-phone"></i> 手机号：</strong> <span th:text="${session.user.phone}"></span></p>
+            <p><strong><i class="fas fa-envelope"></i> 邮箱：</strong> <span th:text="${session.user.email}"></span></p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3 style="margin-bottom: 20px; color: #E67A2E;">消费者功能</h3>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                <a th:href="@{/product/list}" style="text-decoration: none;">
+                    <div style="background: #FFF5E6; padding: 20px; border-radius: 5px; color: #333;">
+                        <i class="fas fa-shopping-bag" style="font-size: 24px; color: #FF8C42;"></i>
+                        <p style="margin-top: 10px;">浏览商品</p>
+                    </div>
+                </a>
+                <a href="#" style="text-decoration: none;">
+                    <div style="background: #FFF5E6; padding: 20px; border-radius: 5px; color: #333;">
+                        <i class="fas fa-shopping-cart" style="font-size: 24px; color: #FF8C42;"></i>
+                        <p style="margin-top: 10px;">购物车</p>
+                    </div>
+                </a>
+                <a href="#" style="text-decoration: none;">
+                    <div style="background: #FFF5E6; padding: 20px; border-radius: 5px; color: #333;">
+                        <i class="fas fa-clipboard-list" style="font-size: 24px; color: #FF8C42;"></i>
+                        <p style="margin-top: 10px;">我的订单</p>
+                    </div>
+                </a>
+                <a href="#" style="text-decoration: none;">
+                    <div style="background: #FFF5E6; padding: 20px; border-radius: 5px; color: #333;">
+                        <i class="fas fa-paint-brush" style="font-size: 24px; color: #FF8C42;"></i>
+                        <p style="margin-top: 10px;">申请定制</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

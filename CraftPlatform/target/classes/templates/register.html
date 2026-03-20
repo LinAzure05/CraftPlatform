@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 传统手工艺品交易平台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <div class="form-container">
+        <h2><i class="fas fa-paint-brush"></i> 用户注册</h2>
+
+        <div th:if="${error}" class="alert alert-error">
+            <i class="fas fa-exclamation-circle"></i> <span th:text="${error}"></span>
+        </div>
+
+        <form th:action="@{/register}" method="post">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> 用户名</label>
+                <input type="text" name="username" class="form-control" required
+                       placeholder="请输入用户名">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-phone"></i> 手机号</label>
+                <input type="tel" name="phone" class="form-control" required
+                       placeholder="请输入手机号" pattern="[0-9]{11}">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> 邮箱</label>
+                <input type="email" name="email" class="form-control"
+                       placeholder="请输入邮箱（选填）">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> 密码</label>
+                <input type="password" name="password" class="form-control" required
+                       placeholder="请输入密码" minlength="6">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> 确认密码</label>
+                <input type="password" name="confirmPassword" class="form-control" required
+                       placeholder="请再次输入密码" minlength="6">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-user-tag"></i> 注册类型</label>
+                <select name="role" class="form-control">
+                    <option value="consumer">消费者</option>
+                    <option value="merchant">商家</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> 注册
+            </button>
+        </form>
+
+        <div class="link">
+            已有账号？ <a th:href="@{/login}"><i class="fas fa-sign-in-alt"></i> 立即登录</a>
+        </div>
+
+        <div class="link" style="margin-top: 10px;">
+            <a th:href="@{/}"><i class="fas fa-home"></i> 返回首页</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

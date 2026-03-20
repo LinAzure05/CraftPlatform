@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员中心 - 传统手工艺品交易平台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-paint-brush"></i> 手工艺品平台
+        </div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}"><i class="fas fa-home"></i> 首页</a></li>
+            <li><a th:href="@{/admin/home}"><i class="fas fa-cog"></i> 管理后台</a></li>
+            <li><a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> 退出</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="user-card">
+        <div class="user-avatar">
+            <i class="fas fa-user-shield"></i>
+        </div>
+        <h2>管理员后台</h2>
+        <p style="color: #FF8C42; margin-bottom: 20px;">
+            <i class="fas fa-user-tag"></i> 管理员 <span th:text="${session.user.username}"></span>
+        </p>
+
+        <div class="user-info">
+            <p><strong><i class="fas fa-user"></i> 管理员：</strong> <span th:text="${session.user.username}"></span></p>
+            <p><strong><i class="fas fa-phone"></i> 联系电话：</strong> <span th:text="${session.user.phone}"></span></p>
+            <p><strong><i class="fas fa-envelope"></i> 邮箱：</strong> <span th:text="${session.user.email}"></span></p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3 style="margin-bottom: 20px; color: #E67A2E;">平台管理功能</h3>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                <a href="#" style="text-decoration: none;">
+                    <div style="background: #FFF5E6; padding: 20px; border-radius: 5px; color: #333;">
+                        <i class="fas fa-users" style="font-size: 24px; color: #FF8C42;"></i>
+                        <p style="margin-top: 10px;">用户管理</p>
+                    </div>
+                </a>
+                <a href="#" style="text-decoration: none;">
+                    <div style="background: #FFF5E6; padding: 20px; border-radius: 5px; color: #333;">
+                        <i class="fas fa-bullhorn" style="font-size: 24px; color: #FF8C42;"></i>
+                        <p style="margin-top: 10px;">公告管理</p>
+                    </div>
+                </a>
+                <a href="#" style="text-decoration: none;">
+                    <div style="background: #FFF5E6; padding: 20px; border-radius: 5px; color: #333;">
+                        <i class="fas fa-ad" style="font-size: 24px; color: #FF8C42;"></i>
+                        <p style="margin-top: 10px;">广告管理</p>
+                    </div>
+                </a>
+                <a href="#" style="text-decoration: none;">
+                    <div style="background: #FFF5E6; padding: 20px; border-radius: 5px; color: #333;">
+                        <i class="fas fa-star" style="font-size: 24px; color: #FF8C42;"></i>
+                        <p style="margin-top: 10px;">推荐管理</p>
+                    </div>
+                </a>
+                <a href="#" style="text-decoration: none;">
+                    <div style="background: #FFF5E6; padding: 20px; border-radius: 5px; color: #333;">
+                        <i class="fas fa-shopping-bag" style="font-size: 24px; color: #FF8C42;"></i>
+                        <p style="margin-top: 10px;">商品审核</p>
+                    </div>
+                </a>
+                <a href="#" style="text-decoration: none;">
+                    <div style="background: #FFF5E6; padding: 20px; border-radius: 5px; color: #333;">
+                        <i class="fas fa-chart-bar" style="font-size: 24px; color: #FF8C42;"></i>
+                        <p style="margin-top: 10px;">数据统计</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

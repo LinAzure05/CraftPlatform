@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${product.productName} + ' - 商品详情'">商品详情 - 传统手工艺品交易平台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .product-detail {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 400px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-info h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .detail-price {
+            font-size: 32px;
+            color: #FF8C42;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .detail-price::before {
+            content: '¥';
+            font-size: 20px;
+            margin-right: 5px;
+        }
+
+        .detail-meta {
+            background: #FFF5E6;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .meta-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .meta-label {
+            width: 80px;
+            color: #666;
+        }
+
+        .meta-value {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .detail-description {
+            margin-bottom: 30px;
+        }
+
+        .detail-description h3 {
+            color: #E67A2E;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .detail-description p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 15px;
+            background: #FF8C42;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #E67A2E;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 15px;
+            background: #FFB26B;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #FF8C42;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background: #FFF5E6;
+            border: 2px solid #FFD1B3;
+            border-radius: 5px;
+            color: #FF8C42;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background: #FF8C42;
+            color: white;
+            border-color: #FF8C42;
+        }
+
+        .quantity-input {
+            width: 80px;
+            height: 40px;
+            text-align: center;
+            border: 2px solid #FFD1B3;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .quantity-input:focus {
+            outline: none;
+            border-color: #FF8C42;
+        }
+
+        .recommendations {
+            margin-top: 50px;
+        }
+
+        .recommendations h3 {
+            color: #E67A2E;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .recommend-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .recommend-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(255, 140, 66, 0.1);
+            transition: transform 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .recommend-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .recommend-image {
+            width: 100%;
+            height: 150px;
+            background: #f8f9fa;
+            overflow: hidden;
+        }
+
+        .recommend-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recommend-info {
+            padding: 15px;
+        }
+
+        .recommend-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .recommend-price {
+            font-size: 18px;
+            color: #FF8C42;
+            font-weight: bold;
+        }
+
+        .recommend-price::before {
+            content: '¥';
+            font-size: 14px;
+            margin-right: 2px;
+        }
+
+        .stock-warning {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-paint-brush"></i> 手工艺品平台
+        </div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}"><i class="fas fa-home"></i> 首页</a></li>
+            <li><a th:href="@{/consumer/home}"><i class="fas fa-user"></i> 个人中心</a></li>
+            <li><a th:href="@{/product/list}"><i class="fas fa-shopping-bag"></i> 商品浏览</a></li>
+            <li><a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> 退出</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- 面包屑导航 -->
+    <div style="margin: 20px 0;">
+        <a th:href="@{/product/list}" style="color: #FF8C42; text-decoration: none;">
+            <i class="fas fa-arrow-left"></i> 返回商品列表
+        </a>
+    </div>
+
+    <!-- 商品详情 -->
+    <div class="product-detail" th:object="${product}">
+        <div class="detail-grid">
+            <div class="detail-image">
+                <img th:src="@{*{imageUrl != null ? imageUrl : '/images/default-product.jpg'}}"
+                     th:alt="*{productName}"
+                     onerror="this.src='/images/default-product.jpg'">
+            </div>
+
+            <div class="detail-info">
+                <h1 th:text="*{productName}"></h1>
+                <div class="detail-price" th:text="${#numbers.formatDecimal(product.price, 1, 2)}"></div>
+
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label"><i class="fas fa-store"></i> 商家：</span>
+                        <span class="meta-value" th:text="*{merchantName != null ? merchantName : '平台自营'}"></span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label"><i class="fas fa-tag"></i> 分类：</span>
+                        <span class="meta-value" th:text="*{category != null ? category : '未分类'}"></span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label"><i class="fas fa-box"></i> 库存：</span>
+                        <span class="meta-value" th:text="*{stock} + '件'"></span>
+                    </div>
+                </div>
+
+                <div class="detail-description">
+                    <h3><i class="fas fa-align-left"></i> 商品描述</h3>
+                    <p th:text="*{description != null ? description : '暂无描述'}"></p>
+                </div>
+
+                <!-- 库存警告 -->
+                <div th:if="*{stock < 10}" class="stock-warning">
+                    <i class="fas fa-exclamation-triangle"></i> 库存紧张，仅剩 <span th:text="*{stock}"></span> 件
+                </div>
+
+                <!-- 购买数量 -->
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                    <input type="number" id="quantity" class="quantity-input" value="1" min="1" th:max="*{stock}">
+                    <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="detail-actions">
+                    <button class="btn-primary" onclick="addToCart()">
+                        <i class="fas fa-cart-plus"></i> 加入购物车
+                    </button>
+                    <button class="btn-secondary" onclick="buyNow()">
+                        <i class="fas fa-bolt"></i> 立即购买
+                    </button>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button class="btn-secondary" onclick="applyCustomization()" style="background: #FF8C42;">
+                        <i class="fas fa-paint-brush"></i> 申请定制
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 推荐商品 -->
+    <div class="recommendations" th:if="${recommendations.size() > 0}">
+        <h3><i class="fas fa-star"></i> 为您推荐</h3>
+        <div class="recommend-grid">
+            <a th:each="rec : ${recommendations}"
+               th:href="@{/product/detail/{id}(id=${rec.productId})}"
+               class="recommend-card">
+                <div class="recommend-image">
+                    <img th:src="@{${rec.imageUrl != null ? rec.imageUrl : '/images/default-product.jpg'}}"
+                         th:alt="${rec.productName}"
+                         onerror="this.src='/images/default-product.jpg'">
+                </div>
+                <div class="recommend-info">
+                    <div class="recommend-name" th:text="${rec.productName}"></div>
+                    <div class="recommend-price" th:text="${#numbers.formatDecimal(rec.price, 1, 2)}"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function decreaseQuantity() {
+        let input = document.getElementById('quantity');
+        let value = parseInt(input.value);
+        if (value > 1) {
+            input.value = value - 1;
+        }
+    }
+
+    function increaseQuantity() {
+        let input = document.getElementById('quantity');
+        let value = parseInt(input.value);
+        let max = parseInt(input.max);
+        if (value < max) {
+            input.value = value + 1;
+        }
+    }
+
+    function addToCart() {
+        let quantity = document.getElementById('quantity').value;
+        alert('已加入购物车，数量：' + quantity + '件\n（购物车功能待实现）');
+    }
+
+    function buyNow() {
+        let quantity = document.getElementById('quantity').value;
+        alert('立即购买，数量：' + quantity + '件\n（订单功能待实现）');
+    }
+
+    function applyCustomization() {
+        alert('定制申请功能待实现');
+    }
+</script>
+</body>
+</html>           <input type="number" id="quantity" class="quantity-input" value="1
